@@ -3,5 +3,8 @@
 *.pbit
 *.csv
 *.ipynb
+!data/synthetic/Banking_Demo.csv
+!eda/Banking_Demo_EDA.ipynb
+**/.pbi/
 __pycache__/
 .env

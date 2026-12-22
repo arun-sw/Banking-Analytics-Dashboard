@@ -1,0 +1,94 @@
+table Banking
+
+	measure 'Customers' = DISTINCTCOUNT(Banking[Customer ID])
+		formatString: #,0
+
+	measure 'Total Loans' = SUM(Banking[Loan Balance])
+		formatString: #,0
+
+	measure 'Total Deposits' = SUM(Banking[Deposit Balance])
+		formatString: #,0
+
+	measure 'Credit Exposure' = SUM(Banking[Credit Balance])
+		formatString: #,0
+
+	measure 'Average Income' = AVERAGE(Banking[Income])
+		formatString: #,0
+
+	measure 'Loan-to-Deposit' = DIVIDE([Total Loans], [Total Deposits], 0)
+		formatString: 0.0%
+
+	measure 'Average Risk' = AVERAGE(Banking[Risk Score])
+		formatString: 0.0
+
+	measure 'Net Deposits' = [Total Deposits] - [Total Loans]
+		formatString: #,0
+
+	column 'Customer ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Region'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'Segment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column 'Age'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Age
+
+	column 'Year Joined'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year Joined
+
+	column 'Income'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Income
+
+	column 'Loan Balance'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Loan Balance
+
+	column 'Deposit Balance'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Deposit Balance
+
+	column 'Credit Balance'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Credit Balance
+
+	column 'Risk Score'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Risk Score
+
+	partition Banking = m
+		mode: import
+		source =
+			let
+			    RegionList = {"North", "South", "East", "West"},
+			    SegmentList = {"Retail", "Premium", "Business"},
+			    Records = List.Transform({1..3000}, (i) =>
+			        let
+			            mix = (a, b, m) => Number.Mod(i*a+b,m),
+			            income = 30000 + mix(719,13,170000),
+			            loan = Number.RoundDown(income*(20+mix(139,17,180))/100),
+			            deposit = Number.RoundDown(income*(15+mix(113,31,115))/100)
+			        in
+			            {"DEMO-" & Text.PadStart(Text.From(i),4,"0"), RegionList{mix(73,11,4)}, SegmentList{mix(29,17,3)}, 18+mix(37,3,63), 2017+mix(43,2,10), income, loan, deposit, 500+mix(283,19,11500), 1+mix(17,7,5)}),
+			    Rows = #table({"Customer ID", "Region", "Segment", "Age", "Year Joined", "Income", "Loan Balance", "Deposit Balance", "Credit Balance", "Risk Score"}, Records),
+			    Typed = Table.TransformColumnTypes(Rows, {{"Customer ID", type text}, {"Region", type text}, {"Segment", type text}, {"Age", Int64.Type}, {"Year Joined", Int64.Type}, {"Income", Int64.Type}, {"Loan Balance", Int64.Type}, {"Deposit Balance", Int64.Type}, {"Credit Balance", Int64.Type}, {"Risk Score", Int64.Type}})
+			in
+			    Typed

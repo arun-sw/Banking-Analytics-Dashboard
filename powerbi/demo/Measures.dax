@@ -1,0 +1,15 @@
+Customers = DISTINCTCOUNT(Banking[Customer ID])
+
+Total Loans = SUM(Banking[Loan Balance])
+
+Total Deposits = SUM(Banking[Deposit Balance])
+
+Credit Exposure = SUM(Banking[Credit Balance])
+
+Average Income = AVERAGE(Banking[Income])
+
+Loan-to-Deposit = DIVIDE([Total Loans], [Total Deposits], 0)
+
+Average Risk = AVERAGE(Banking[Risk Score])
+
+Net Deposits = [Total Deposits] - [Total Loans]
