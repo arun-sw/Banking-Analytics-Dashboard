@@ -1,0 +1,7 @@
+# Keep original report and raw customer information local
+*.pbix
+*.pbit
+*.csv
+*.ipynb
+__pycache__/
+.env

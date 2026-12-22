@@ -1,0 +1,77 @@
+{
+  "rows": 3000,
+  "columns": 25,
+  "totals": {
+    "Bank Loans": 1774158466.46,
+    "Business Lending": 2600279425.22,
+    "Credit Card Balance": 9528620.83,
+    "Bank Deposits": 2014680581.77,
+    "Checking Accounts": 963278847.38,
+    "Saving Accounts": 698725060.45,
+    "Foreign Currency Account": 89650589.98,
+    "Estimated Income": 513915102.79,
+    "Superannuation Savings": 76594799.02
+  },
+  "nationality": [
+    {
+      "name": "European",
+      "count": 1309,
+      "loan": 777615715.52,
+      "deposit": 873965472.3
+    },
+    {
+      "name": "Asian",
+      "count": 754,
+      "loan": 436187379.57,
+      "deposit": 515311922.46
+    },
+    {
+      "name": "American",
+      "count": 507,
+      "loan": 306027878.43,
+      "deposit": 335300255.34
+    },
+    {
+      "name": "Australian",
+      "count": 254,
+      "loan": 154158054.46,
+      "deposit": 169038111.55
+    },
+    {
+      "name": "African",
+      "count": 176,
+      "loan": 100169438.48,
+      "deposit": 121064820.12
+    }
+  ],
+  "loyalty": [
+    {
+      "name": "Jade",
+      "count": 1331,
+      "loan": 806154486.53,
+      "deposit": 927143774.8,
+      "credit": 4277621.63
+    },
+    {
+      "name": "Silver",
+      "count": 767,
+      "loan": 452950277.96,
+      "deposit": 504963110.49,
+      "credit": 2396051.84
+    },
+    {
+      "name": "Gold",
+      "count": 585,
+      "loan": 336010176.27,
+      "deposit": 388664979.02,
+      "credit": 1919647.64
+    },
+    {
+      "name": "Platinum",
+      "count": 317,
+      "loan": 179043525.7,
+      "deposit": 193908717.46,
+      "credit": 935299.72
+    }
+  ]
+}
